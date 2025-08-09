@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PhotonServerSettings
   m_EditorClassIdentifier: 
   AppSettings:
-    AppIdRealtime: 5d6d9183-9289-48d6-a301-fe3d50339fbd
+    AppIdRealtime: f07f61ea-a6da-45ab-8f20-4725a6169281
     AppIdFusion: 
     AppIdChat: 
     AppIdVoice: 
@@ -39,7 +39,10 @@ MonoBehaviour:
   - DestroySpaceship
   - Fire
   - RespawnSpaceship
-  - ReceiveChatMessage
+  - RPC_SetNickname
+  - RPC_UpdateSpawnIndex
+  - RPC_InformCollision
+  - RPC_SpawnObjForEveryone
   DisableAutoOpenWizard: 1
-  ShowSettings: 0
-  DevRegionSetOnce: 0
+  ShowSettings: 1
+  DevRegionSetOnce: 1

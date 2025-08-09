@@ -5,13 +5,16 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Scenes/Main.unity
+  - enabled: 0
+    path: Assets/Scenes/EntryScene.unity
+    guid: bad95d796565a25438d18fbc50b1e876
+  - enabled: 0
+    path: Assets/Scenes/Game.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1
-    path: Assets/Scenes/ChatDeVoz.unity
-    guid: c1f0a497fca947d4dacfd927b1dac78d
+    path: Assets/Lobby&CharacterSelection/Lobby&CharacterSelectionMain.unity
+    guid: d1028c29eb04ce04fabd3aceb12575b7
   - enabled: 1
-    path: Assets/Scenes/ChatDeTexto.unity
-    guid: 76b4465f1074fde46a630a1c12b9c1e6
+    path: Assets/Lobby&CharacterSelection/Lobby.unity
+    guid: ff2379baf422deb4fa6069791e1af31f
   m_configObjects: {}
