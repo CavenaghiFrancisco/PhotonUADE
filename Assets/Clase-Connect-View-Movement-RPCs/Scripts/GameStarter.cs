@@ -20,12 +20,17 @@ public class GameStarter : MonoBehaviourPunCallbacks
 
     public override void OnJoinedRoom()
     {
-        // GameObject player = PhotonNetwork.Instantiate(playerPrefab.name, 
-        //     GetPlayerSpawnPosition().position, 
-        //     playerSpawn.rotation, 0);
+        // GameObject player = Instantiate(
+        //     playerPrefab.gameObject,
+        //     GetPlayerSpawnPosition().position,
+        //     Quaternion.identity);
+        
+        GameObject player = PhotonNetwork.Instantiate(playerPrefab.name, 
+            GetPlayerSpawnPosition().position, 
+            playerSpawn.rotation, 0);
 
 
-        StartCoroutine(WaitForSpawnPoint());
+        //StartCoroutine(WaitForSpawnPoint());
         
     }
 
@@ -40,6 +45,13 @@ public class GameStarter : MonoBehaviourPunCallbacks
             currentSpawnIndex = 0;
         }
 
+        CreateAndSetUpPlayerInstance();
+       
+        UpdateSpawnIndexForAll();
+    }
+    
+    private void CreateAndSetUpPlayerInstance()
+    {
         GameObject player = PhotonNetwork.Instantiate(playerPrefab.name, 
             GetPlayerSpawnPosition().position, 
             playerSpawn.rotation, 0);
@@ -47,11 +59,6 @@ public class GameStarter : MonoBehaviourPunCallbacks
         player.GetComponent<PhotonView>().RPC("RPC_SetNickname",
             RpcTarget.AllBuffered,
             PlayerPrefs.GetString("playerNickname"));
-
-        currentSpawnIndex++;
-        this.GetComponent<PhotonView>().RPC("RPC_UpdateSpawnIndex",
-            RpcTarget.AllBuffered,
-            currentSpawnIndex);
     }
 
     private Transform GetPlayerSpawnPosition()
@@ -65,8 +72,15 @@ public class GameStarter : MonoBehaviourPunCallbacks
             return playerSpawnPositions[currentSpawnIndex % playerSpawnPositions.Count];
         }
     }
-
-
+    
+    private void UpdateSpawnIndexForAll()
+    {
+        currentSpawnIndex++;
+        this.GetComponent<PhotonView>().RPC("RPC_UpdateSpawnIndex",
+            RpcTarget.AllBuffered,
+            currentSpawnIndex);
+    }
+    
     public override void OnPlayerEnteredRoom(Player newPlayer)
     {   
         print("Player " + newPlayer.NickName + " entered the room");
@@ -77,6 +91,5 @@ public class GameStarter : MonoBehaviourPunCallbacks
     {
         currentSpawnIndex = newIndex;
     }
-
-
+    
 }

@@ -44,12 +44,15 @@ public class MainMenuLauncher : MonoBehaviourPunCallbacks
         print(nickname +" is trying to connect...");
         
         PhotonNetwork.ConnectUsingSettings();
+        
+        connectionButton.interactable = false;
     }
     
     public override void OnConnectedToMaster()
     {
         Debug.Log(nickname + " connected to master");
         SceneManager.LoadScene(gameSceneName);
+        //PhotonNetwork.AutomaticallySyncScene = true;
     }
 
 }
